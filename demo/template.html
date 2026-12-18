@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric Drift Detector · live demo</title>
+<meta name="description" content="Paste your SQL and see where the same KPI is defined differently. Runs in your browser; nothing is uploaded.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14161f;--mut:#667085;--line:#e6e8ef;--acc:#4f46e5;--acc2:#eef0ff;--warn:#b45309;--warnbg:#fff7ed;--ok:#047857;--okbg:#ecfdf5;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 80% -10%,#e9e7ff 0,transparent 60%),radial-gradient(900px 400px at -10% 10%,#e6f6ff 0,transparent 55%),var(--bg)}
+a{color:var(--acc)}.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800}
+h1{font-size:22px;margin:0}.sub{color:var(--mut);margin:2px 0 0;font-size:14px}
+.links a{margin-left:14px;font-size:14px;text-decoration:none;font-weight:600}
+.hero{margin:22px 0 18px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
+.hero h2{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}.hero p{margin:0;color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:12px;font-weight:700;margin-right:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h3{margin:0 0 10px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tab{border:1px solid var(--line);background:#fafbff;border-radius:10px;padding:5px 10px;font:600 12.5px var(--mono);cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}.tab .x{opacity:.6;font-weight:400}.tab .x:hover{opacity:1}
+textarea{width:100%;min-height:290px;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 var(--mono);resize:vertical;background:#fcfcfe;color:var(--ink)}
+textarea:focus,input:focus{outline:2px solid #c7d2fe;border-color:#a5b4fc}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=text]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:13px var(--mono)}
+label.sm{font-size:12px;color:var(--mut);font-weight:600;display:block;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13.5px}
+.btn:hover{border-color:#c7d2fe}.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.primary:hover{filter:brightness(1.07)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fcfcff}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mut)}
+.kpi.bad b{color:var(--warn)}.kpi.good b{color:var(--ok)}
+.metric{border:1px solid #fed7aa;background:var(--warnbg);border-radius:14px;padding:12px;margin-bottom:10px;animation:in .35s ease both}
+.metric h4{margin:0 0 8px;font-size:15px}.metric code,.mono{font-family:var(--mono);font-size:12.5px}
+.var{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
+.var .loc{font:600 12px var(--mono);color:var(--acc)}
+ul.r{margin:6px 0 0;padding-left:18px}ul.r li{margin:2px 0;font-size:13.5px}
+.okbox{border:1px solid #a7f3d0;background:var(--okbg);border-radius:14px;padding:12px;color:var(--ok)}
+pre{white-space:pre-wrap;word-break:break-word;background:#0f1222;color:#e6e8ff;border-radius:12px;padding:12px;font:12.5px/1.5 var(--mono);max-height:520px;overflow:auto;margin:0}
+.view{display:none}.view.on{display:block}
+.err{color:#b42318;font-size:13px;margin-top:8px}
+footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">Δ</div><div><h1>Metric Drift Detector</h1><p class="sub">Same KPI name, different SQL. Find where definitions disagree.</p></div></div>
+  <nav class="links"><a href="https://github.com/Shivjahagirdar/metric-drift-detector">GitHub</a><a href="https://github.com/Shivjahagirdar/metric-drift-detector/releases/latest">Claude Skill (.zip)</a><a href="../scripts/drift.py">drift.py</a></nav>
+</header>
+
+<section class="hero">
+  <span class="pill">Runs in your browser</span><span class="pill">Nothing uploaded</span><span class="pill">Same engine as the CLI</span>
+  <h2>Two dashboards, two "revenue" numbers.</h2>
+  <p>The sample below is a tiny analytics repo. Press <b>Scan for drift</b>, then edit the SQL, add files, or load your own <code>.sql</code> files.</p>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <h3>SQL files</h3>
+    <div class="tabs" id="tabs"></div>
+    <textarea id="editor" spellcheck="false" aria-label="SQL for the selected file"></textarea>
+    <div class="row">
+      <button class="btn" id="add">+ New file</button>
+      <label class="btn" for="up">Load .sql files</label><input id="up" type="file" accept=".sql" multiple hidden>
+      <button class="btn" id="reset">Reset sample</button>
+    </div>
+    <label class="sm" for="aliases">Treat names as one metric (canon=name1,name2; separate groups with ;)</label>
+    <input type="text" id="aliases" placeholder="revenue=gross_revenue,net_rev">
+    <label class="sm" for="only">Only these metrics (comma separated, optional)</label>
+    <input type="text" id="only" placeholder="revenue, active_customers">
+    <div class="row"><button class="btn primary" id="run">Scan for drift</button></div>
+    <div class="err" id="err" role="alert"></div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h3>Result</h3>
+    <div class="tabs"><button class="tab on" data-v="report">Report</button><button class="tab" data-v="md">Markdown</button><button class="tab" data-v="json">JSON</button><button class="btn" id="copy" style="margin-left:auto;padding:4px 10px">Copy</button></div>
+    <div class="view on" id="v-report"></div>
+    <div class="view" id="v-md"><pre id="md"></pre></div>
+    <div class="view" id="v-json"><pre id="json"></pre></div>
+  </section>
+</div>
+<footer>MIT · Built by Shivani Jahagirdar · The parser is heuristic: it compares aggregation, DISTINCT, measured expression, first FROM table, WHERE, CASE WHEN and FILTER conditions.</footer>
+</div>
+
+<!--SAMPLES-->
+<script src="engine.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var SAMPLE={};document.querySelectorAll('script[data-file]').forEach(function(s){SAMPLE[s.dataset.file]=s.textContent.replace(/^\n/,"")});
+  var files, cur, last=null;
+  function reset(){files=JSON.parse(JSON.stringify(SAMPLE));cur=Object.keys(files)[0];draw()}
+  function draw(){
+    var t=$("#tabs");t.innerHTML="";
+    Object.keys(files).forEach(function(p){
+      var b=document.createElement("button");b.className="tab"+(p===cur?" on":"");b.textContent=p;
+      var x=document.createElement("span");x.className="x";x.textContent="×";x.title="Remove";
+      x.onclick=function(e){e.stopPropagation();delete files[p];if(cur===p)cur=Object.keys(files)[0];draw()};
+      b.appendChild(x);b.onclick=function(){cur=p;draw()};t.appendChild(b)});
+    $("#editor").value=cur?files[cur]:"";$("#editor").disabled=!cur}
+  $("#editor").addEventListener("input",function(){if(cur)files[cur]=this.value});
+  $("#add").onclick=function(){var n=prompt("File path (for example models/finance.sql)","models/new.sql");if(!n)return;if(!/\.sql$/i.test(n))n+=".sql";files[n]=files[n]||"select\n  sum(amount) as revenue\nfrom orders\n";cur=n;draw()};
+  $("#up").onchange=function(){var fs=[].slice.call(this.files),left=fs.length;fs.forEach(function(f){var r=new FileReader();r.onload=function(){files["uploads/"+f.name]=r.result;cur="uploads/"+f.name;if(--left===0)draw()};r.readAsText(f)});this.value=""};
+  $("#reset").onclick=function(){reset();run()};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function codeify(s){return esc(s).replace(/`([^`]*)`/g,"<code>$1</code>")}
+  function run(){
+    $("#err").textContent="";
+    try{
+      var only=$("#only").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+      var res=DriftEngine.run(JSON.parse(JSON.stringify(files)),DriftEngine.parseAliases($("#aliases").value),only.length?only:null);
+      last=res;
+      var h='<div class="kpis"><div class="kpi"><b>'+res.definitions_scanned+'</b><span>definitions scanned</span></div><div class="kpi"><b>'+res.metric_names+'</b><span>metric names</span></div><div class="kpi '+(res.drift.length?"bad":"good")+'"><b>'+res.drift.length+'</b><span>drifting</span></div><div class="kpi good"><b>'+res.consistent.length+'</b><span>consistent</span></div></div>';
+      res.drift.forEach(function(r){
+        h+='<div class="metric"><h4>⚠️ <code>'+esc(r.metric)+'</code> has '+r.variant_count+' definitions</h4>';
+        r.variants.forEach(function(v,i){h+='<div class="var"><div class="loc">Variant '+(i+1)+' · '+v.map(function(d){return esc(d.file+":"+d.line)}).join(", ")+'</div><code>'+esc(v[0].raw)+'</code></div>'});
+        r.differences.forEach(function(d){h+='<div class="mono" style="margin-top:8px">'+esc(d.base)+' vs '+esc(d.against)+'</div><ul class="r">'+d.reasons.map(function(x){return"<li>"+codeify(x)+"</li>"}).join("")+"</ul>"});
+        h+="</div>"});
+      if(res.consistent.length)h+='<div class="okbox">✅ Consistent across files: '+res.consistent.map(function(c){return"<code>"+esc(c)+"</code>"}).join(", ")+"</div>";
+      if(!res.drift.length&&!res.consistent.length)h+='<div class="okbox">No drift found.</div>';
+      $("#v-report").innerHTML=h;$("#md").textContent=DriftEngine.toMarkdown(res);$("#json").textContent=JSON.stringify(res,null,2);
+    }catch(e){$("#err").textContent=e.message}}
+  $("#run").onclick=run;
+  document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-v]").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+b.dataset.v)})}});
+  $("#copy").onclick=function(){var on=document.querySelector("[data-v].on").dataset.v;var t=on==="json"?$("#json").textContent:$("#md").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t)};
+  reset();run();
+})();
+</script>
+</body>
+</html>
