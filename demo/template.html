@@ -134,79 +134,105 @@ footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <!--AG--><style>:root{--ag-c:#4f46e5}
-.ag-bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid #e6e8ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.ag-bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid #e6e8ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .ag-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ag-brand{display:flex;align-items:center;gap:10px}.ag-brand b{display:block;font-size:15px;color:#14161f}.ag-brand small{display:block;font-size:12px;color:#667085}
 .ag-logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--ag-c,#4f46e5)}
 .ag-bar nav{display:flex;gap:8px;flex-wrap:wrap}
 .ag-b{font:600 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;border:1px solid #dfe2ea;background:#fff;color:#14161f;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
-.ag-b:hover{border-color:var(--ag-c,#4f46e5)}.ag-b.ag-p{background:var(--ag-c,#4f46e5);border-color:var(--ag-c,#4f46e5);color:#fff}
-.ag-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1180px;margin:14px auto;padding:0 20px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-@media(max-width:720px){.ag-strip{grid-template-columns:1fr}}
+.ag-b:hover{border-color:var(--ag-c,#4f46e5)}.ag-b.ag-p{background:var(--ag-c,#4f46e5);border-color:var(--ag-c,#4f46e5);color:#fff}.ag-b[hidden]{display:none}
+.ag-about{max-width:1180px;margin:18px auto 14px;padding:0 20px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#14161f}
+.ag-ah{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}@media(max-width:820px){.ag-ah{grid-template-columns:1fr}}
+.ag-ah small{color:var(--ag-c,#4f46e5);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.ag-ah h2{margin:4px 0 6px;font-size:24px;line-height:1.25;letter-spacing:-.01em}.ag-ah p{margin:0;color:#475467;font-size:15px;line-height:1.55}
+.ag-new{background:#fff;border:1px solid #e6e8ef;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ag-new b{font-size:15px}.ag-new span{color:#667085;font-size:13.5px;margin-bottom:6px}.ag-new .ag-b{align-self:flex-start}
+.ag-ben{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}@media(max-width:820px){.ag-ben{grid-template-columns:1fr 1fr}}
+.ag-ben div{background:#fff;border:1px solid #e6e8ef;border-radius:14px;padding:12px 14px}
+.ag-ben span{font-size:20px;display:block}.ag-ben b{display:block;font-size:14px;margin:4px 0 2px}.ag-ben small{color:#667085;font-size:12.5px;line-height:1.45;display:block}
+.ag-ex{margin:12px 0 0;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:14px;color:#713f12}
+.ag-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media(max-width:720px){.ag-strip{grid-template-columns:1fr}}
 .ag-step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e6e8ef;border-radius:14px;padding:12px 14px}
 .ag-step span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ag-c,#4f46e5);color:#fff;font-weight:700;font-size:13px}
-.ag-step b{display:block;font-size:14px;color:#14161f}.ag-step small{color:#667085;font-size:12.5px;line-height:1.4;display:block}
+.ag-step b{display:block;font-size:14px}.ag-step small{color:#667085;font-size:12.5px;line-height:1.4;display:block}
 .ag-modal{position:fixed;inset:0;z-index:100;background:rgba(15,18,34,.45);display:grid;place-items:center;padding:16px}.ag-modal[hidden],.ag-ov[hidden]{display:none}
 .ag-card{position:relative;background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px 26px;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#14161f;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .ag-card h2{margin:0 0 8px;font-size:21px}.ag-card h3{margin:16px 0 4px;font-size:15px}.ag-card p,.ag-card ol{margin:4px 0}.ag-card li{margin:4px 0}.ag-lead{color:#475467}
 .ag-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:#667085}
 .ag-note{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;font-size:14px}
-.ag-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.ag-ov{position:fixed;inset:0;z-index:120}
+.ag-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.ag-ov{position:fixed;inset:0;z-index:120;pointer-events:none}
 .ag-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(15,18,34,.55);transition:all .25s ease;pointer-events:none}
-.ag-tip{position:fixed;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25);font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#14161f;box-sizing:border-box}
+.ag-act .ag-hole{outline:3px solid #fbbf24;animation:agp 1.2s ease-in-out infinite}
+@keyframes agp{50%{outline-color:rgba(251,191,36,.3)}}
+.ag-tip{position:fixed;pointer-events:auto;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25);font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#14161f;box-sizing:border-box}
 .ag-tip .ag-n{color:var(--ag-c,#4f46e5);font-weight:700;font-size:12px;display:block}.ag-tip .ag-t{display:block;font-size:16px;margin:2px 0}.ag-tip p{margin:0;color:#475467}
-</style><script>window.APP_GUIDE={"glyph": "\u0394", "name": "Metric Drift Detector", "tagline": "Find where the same KPI is calculated differently", "hide": ["body > .wrap > header", "[data-v=\"md\"]", "[data-v=\"json\"]", "#copy"], "stripAfter": ".hero", "steps": [["Add your SQL", "Paste queries or load .sql files"], ["Scan", "One click compares every metric"], ["Fix the drift", "See exactly how definitions differ"]], "what": "When two dashboards show different revenue, it is usually because the metric is written two ways in SQL. This app finds every metric that is defined in more than one place and shows exactly how the versions differ.", "who": "Analysts, analytics engineers, data and product managers who need numbers everyone agrees on.", "howto": ["A small sample analytics project is already loaded. Click a file tab to see its SQL.", "Replace it with your own: edit the text, click <b>+ New file</b>, or <b>Load .sql files</b> from your computer.", "If one metric has different names, for example revenue and gross_revenue, add them in the first box as revenue=gross_revenue.", "Click <b>Scan for drift</b> and read the cards on the right."], "ask": "Why do revenue numbers differ between our dashboards?", "tour": [["#tabs", "Your SQL files", "Each tab is one file. A small sample project is loaded so you can try it right away."], ["#editor", "Edit or paste SQL", "Change the query here, or paste your own. Nothing leaves your device."], ["#aliases", "Same metric, different names?", "Tell the app that two names mean the same thing, like revenue=gross_revenue."], ["#run", "Scan for drift", "Compare every metric across all files with one click."], ["#v-report", "Read the results", "Orange cards are metrics with conflicting definitions, with the exact differences listed."]], "id": "metric-drift-detector", "zip": "https://github.com/Shivjahagirdar/metric-drift-detector/raw/main/dist/metric-drift-detector-skill.zip"};
+.ag-tip .ag-do{margin-top:8px;color:#92400e;font-weight:600}
+</style><script>window.APP_GUIDE={"glyph": "Δ", "name": "Metric Drift Detector", "tagline": "Find where the same KPI is calculated differently", "hide": ["body > .wrap > header", ".hero", "[data-v=\"md\"]", "[data-v=\"json\"]", "#copy"], "aboutAfter": ".ag-bar", "about": {"headline": "One KPI, one definition, one number", "problem": "Two dashboards show two different revenue numbers, and the meeting turns into an argument. Usually the metric is written two ways in SQL: one keeps refunds, another drops test orders. This app finds every metric defined in more than one place and shows exactly how the versions differ.", "benefits": [["🔍", "Find conflicts fast", "Scans every SQL file for the same metric"], ["🧾", "Exact differences", "Filters, DISTINCT and source table, side by side"], ["🤝", "End number debates", "Agree on one definition, with proof"], ["🔒", "Private", "Your SQL never leaves your device"]], "example": "Finance and the exec dashboard disagree on revenue. The scan shows the dashboard counts refunded orders, while finance excludes them and also drops test orders."}, "steps": [["Add your SQL", "Paste queries or load .sql files"], ["Scan", "One click compares every metric"], ["Fix the drift", "See exactly how definitions differ"]], "who": "Analysts, analytics engineers, and data and product managers who need numbers everyone agrees on.", "howto": ["A small sample analytics project is already loaded. Click a file tab to see its SQL.", "Replace it with your own: edit the text, click <b>+ New file</b>, or <b>Load .sql files</b> from your computer.", "If one metric has different names, for example revenue and gross_revenue, add them in the first box as revenue=gross_revenue.", "Click <b>Scan for drift</b> and read the cards on the right."], "ask": "Why do revenue numbers differ between our dashboards?", "tour": [["#tabs", "Your SQL files", "A small sample analytics project is loaded. Each tab is one file."], ["#editor", "The SQL", "This is one dashboard's query. You can edit it or paste your own."], ["#aliases", "Same metric, other names?", "If revenue is also called gross_revenue, write revenue=gross_revenue here."], ["#run", "Scan for drift", "Click Scan for drift to compare every metric.", 1], ["#v-report", "The answer", "Orange cards are metrics with conflicting definitions, with each difference listed. Now try your own SQL."]], "id": "metric-drift-detector", "zip": "https://github.com/Shivjahagirdar/metric-drift-detector/raw/main/dist/metric-drift-detector-skill.zip"};
 (function(){
   var C=window.APP_GUIDE;if(!C)return;
   function el(t,a,h){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
   function ready(f){document.readyState!=="loading"?f():document.addEventListener("DOMContentLoaded",f)}
   ready(function(){
-    /* 1. hide developer and code bits */
+    /* hide developer and code bits */
     (C.hide||[]).forEach(function(s){document.querySelectorAll(s).forEach(function(n){n.style.display="none"})});
     document.querySelectorAll("a").forEach(function(a){var h=a.getAttribute("href")||"";if(/\.py$|README\.md|PRD\.md|qa-gates|tests\//.test(h)){var p=a.closest("p,li");(p||a).style.display="none"}});
-    /* 2. app bar */
+    /* app bar */
     var bar=el("div",{class:"ag-bar",role:"banner"},
       '<div class="ag-in"><div class="ag-brand"><span class="ag-logo">'+C.glyph+'</span><span><b>'+C.name+'</b><small>'+C.tagline+'</small></span></div>'+
-      '<nav><button class="ag-b" data-ag="guide">How to use</button><button class="ag-b" data-ag="tour">Take the tour</button>'+
+      '<nav><button class="ag-b" data-ag="guide">How to use</button><button class="ag-b" data-ag="tour">▶ Guided tour</button>'+
       '<a class="ag-b ag-p" href="'+C.zip+'">Get the Claude Skill</a></nav></div>');
     document.body.insertBefore(bar,document.body.firstChild);
-    /* 3. three-step strip */
-    var strip=el("div",{class:"ag-strip"},C.steps.map(function(s,i){return '<div class="ag-step"><span>'+(i+1)+'</span><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div></div>'}).join(""));
-    var anchor=document.querySelector(C.stripAfter);if(anchor)anchor.parentNode.insertBefore(strip,anchor.nextSibling);else bar.after(strip);
-    /* 4. guide */
+    /* about + steps */
+    var A=C.about;
+    var ab=el("div",{class:"ag-about",role:"region","aria-label":"About this app"},
+      '<div class="ag-ah"><div><small>About this app</small><h2>'+A.headline+'</h2><p>'+A.problem+'</p></div>'+
+      '<div class="ag-new"><b>New here?</b><span>Take a 1-minute hands-on tour. You click through a real example.</span><button class="ag-b ag-p" data-ag="tour">▶ Start the guided tour</button></div></div>'+
+      '<div class="ag-ben">'+A.benefits.map(function(b){return '<div><span>'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join("")+'</div>'+
+      '<p class="ag-ex"><b>Real example:</b> '+A.example+'</p>'+
+      '<div class="ag-strip">'+C.steps.map(function(s,i){return '<div class="ag-step"><span>'+(i+1)+'</span><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div></div>'}).join("")+'</div>');
+    var anchor=document.querySelector(C.aboutAfter);if(anchor)anchor.parentNode.insertBefore(ab,anchor.nextSibling);else bar.after(ab);
+    /* guide */
     var g=el("div",{class:"ag-modal",role:"dialog","aria-modal":"true","aria-label":"How to use "+C.name,hidden:""},
-      '<div class="ag-card"><button class="ag-x" aria-label="Close">×</button><h2>How to use '+C.name+'</h2><p class="ag-lead">'+C.what+'</p>'+
+      '<div class="ag-card"><button class="ag-x" aria-label="Close">×</button><h2>How to use '+C.name+'</h2><p class="ag-lead">'+A.problem+'</p>'+
       '<h3>Who it is for</h3><p>'+C.who+'</p><h3>Steps</h3><ol>'+C.howto.map(function(s){return"<li>"+s+"</li>"}).join("")+'</ol>'+
       '<h3>Use it inside Claude</h3><ol><li>Click <b>Get the Claude Skill</b> at the top to download the file.</li><li>In Claude, open Settings, then Capabilities, then Skills, and upload the file.</li><li>Ask Claude: <i>'+C.ask+'</i></li></ol>'+
       '<h3>Install as an app</h3><p>On iPhone tap Share, then Add to Home Screen. On a laptop in Chrome, click the install icon in the address bar. It keeps working offline.</p>'+
       '<div class="ag-note">🔒 Private by design: everything runs on your device. Nothing you paste is uploaded.</div>'+
-      '<div class="ag-row"><button class="ag-b ag-p" data-ag="tour">Take the tour</button><button class="ag-b" data-ag="close">Got it</button></div></div>');
+      '<div class="ag-row"><button class="ag-b ag-p" data-ag="tour">▶ Guided tour</button><button class="ag-b" data-ag="close">Got it</button></div></div>');
     document.body.appendChild(g);
     function openG(){g.hidden=false}function closeG(){g.hidden=true}
     g.addEventListener("click",function(e){if(e.target===g||e.target.classList.contains("ag-x"))closeG()});
-    /* 5. tour */
-    var ov=el("div",{class:"ag-ov",hidden:""},'<div class="ag-hole"></div><div class="ag-tip" role="dialog" aria-live="polite"><small class="ag-n"></small><b class="ag-t"></b><p class="ag-d"></p><div class="ag-row"><button class="ag-b" data-ag="skip">Skip</button><button class="ag-b" data-ag="back">Back</button><button class="ag-b ag-p" data-ag="next">Next</button></div></div>');
-    document.body.appendChild(ov);var i=0,hole=ov.querySelector(".ag-hole"),tip=ov.querySelector(".ag-tip");
+    /* interactive tour: action steps wait for the visitor to click the highlighted control */
+    var ov=el("div",{class:"ag-ov",hidden:""},'<div class="ag-hole"></div><div class="ag-tip" role="dialog" aria-live="polite"><small class="ag-n"></small><b class="ag-t"></b><p class="ag-d"></p><p class="ag-do" hidden>👆 Your turn: click the highlighted button.</p><div class="ag-row"><button class="ag-b" data-ag="skip">Skip tour</button><button class="ag-b" data-ag="back">Back</button><button class="ag-b" data-ag="doit" hidden>Do it for me</button><button class="ag-b ag-p" data-ag="next">Next</button></div></div>');
+    document.body.appendChild(ov);var i=0,hole=ov.querySelector(".ag-hole"),tip=ov.querySelector(".ag-tip"),wait=null;
+    function target(){return document.querySelector(C.tour[i][0])}
+    function place(){var t=target();if(!t)return;var r=t.getBoundingClientRect(),p=8;
+      hole.style.cssText="top:"+(r.top-p)+"px;left:"+(r.left-p)+"px;width:"+(r.width+2*p)+"px;height:"+(r.height+2*p)+"px";
+      var tw=Math.min(360,innerWidth-24),th=tip.offsetHeight||200,top=r.bottom+16;if(top+th>innerHeight-8)top=Math.max(8,r.top-th-16);
+      tip.style.cssText="top:"+top+"px;left:"+Math.max(12,Math.min(r.left,innerWidth-tw-12))+"px;width:"+tw+"px"}
+    function unwait(){if(wait){wait.t.removeEventListener("click",wait.f);wait=null}}
     function show(){
-      var s=C.tour[i],t=document.querySelector(s[0]);if(!t){i++;return i<C.tour.length?show():end()}
-      if(s[3])try{s[3]()}catch(e){}
-      t.scrollIntoView({block:"center",behavior:"instant"});
-      setTimeout(function(){var r=t.getBoundingClientRect(),p=8;
-        hole.style.cssText="top:"+(r.top-p)+"px;left:"+(r.left-p)+"px;width:"+(r.width+2*p)+"px;height:"+(r.height+2*p)+"px";
-        ov.querySelector(".ag-n").textContent="Step "+(i+1)+" of "+C.tour.length;ov.querySelector(".ag-t").textContent=s[1];ov.querySelector(".ag-d").textContent=s[2];
-        ov.querySelector("[data-ag=next]").textContent=i===C.tour.length-1?"Finish":"Next";ov.querySelector("[data-ag=back]").style.visibility=i?"visible":"hidden";
-        var tw=Math.min(340,innerWidth-24),top=r.bottom+16;if(top+190>innerHeight)top=Math.max(12,r.top-200);
-        tip.style.cssText="top:"+top+"px;left:"+Math.max(12,Math.min(r.left,innerWidth-tw-12))+"px;width:"+tw+"px"},60)}
+      unwait();
+      var s=C.tour[i],t=target();if(!t){i++;return i<C.tour.length?show():end()}
+      var act=!!s[3];
+      ov.querySelector(".ag-n").textContent="Step "+(i+1)+" of "+C.tour.length;ov.querySelector(".ag-t").textContent=s[1];ov.querySelector(".ag-d").textContent=s[2];
+      ov.querySelector(".ag-do").hidden=!act;ov.querySelector("[data-ag=doit]").hidden=!act;
+      var nx=ov.querySelector("[data-ag=next]");nx.hidden=act;nx.textContent=i===C.tour.length-1?"Finish":"Next";
+      ov.querySelector("[data-ag=back]").style.visibility=i?"visible":"hidden";
+      ov.classList.toggle("ag-act",act);
+      if(act){var f=function(){setTimeout(function(){i++;i<C.tour.length?show():end()},450)};t.addEventListener("click",f,{once:true});wait={t:t,f:f}}
+      t.scrollIntoView({block:"center",behavior:"instant"});setTimeout(place,60)}
     function start(){closeG();i=0;ov.hidden=false;show()}
-    function end(){ov.hidden=true;try{localStorage.setItem("ag-seen-"+C.id,"1")}catch(e){}}
+    function end(){ov.hidden=true;unwait();try{localStorage.setItem("ag-seen-"+C.id,"1")}catch(e){}}
     document.addEventListener("click",function(e){var a=e.target.closest("[data-ag]");if(!a)return;var k=a.dataset.ag;
       if(k==="guide")openG();else if(k==="tour")start();else if(k==="close")closeG();else if(k==="skip")end();
+      else if(k==="doit"){var t=target();if(t)t.click()}
       else if(k==="next"){i++;i<C.tour.length?show():end()}else if(k==="back"){i=Math.max(0,i-1);show()}});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeG();if(!ov.hidden)end()}});
-    addEventListener("resize",function(){if(!ov.hidden)show()});
+    addEventListener("resize",function(){if(!ov.hidden)place()});addEventListener("scroll",function(){if(!ov.hidden)place()},{passive:true});
     var seen=false;try{seen=!!localStorage.getItem("ag-seen-"+C.id)}catch(e){}
-    if(!seen&&!/[?&]notour/.test(location.search))setTimeout(start,700);
+    if(!seen&&!/[?&]notour/.test(location.search))setTimeout(start,800);
   });
 })();
 </script><!--/AG-->
