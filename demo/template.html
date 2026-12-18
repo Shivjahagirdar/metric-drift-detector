@@ -44,6 +44,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0f1222;color:#e6e8ff;
 footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="wrap">
@@ -131,5 +132,6 @@ footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
   reset();run();
 })();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
